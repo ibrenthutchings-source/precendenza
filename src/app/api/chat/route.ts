@@ -17,12 +17,17 @@ export async function POST(request: Request) {
   record.conversation.push({ role: "user", content: message });
 
   const { reply, intake } = await runIntakeTurn(record.conversation);
-  record.conversation.push({ role: "assistant", content: reply });
 
   if (intake) {
+    record.conversation.push({
+      role: "assistant",
+      content: reply || "Thanks — that's everything I need. Running the governance screening now.",
+    });
     record.intake = intake;
     record.status = "screened";
     record.screening = await runScreening(intake);
+  } else {
+    record.conversation.push({ role: "assistant", content: reply });
   }
 
   record.updatedAt = new Date().toISOString();

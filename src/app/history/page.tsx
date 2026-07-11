@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { UseCaseRecord } from "@/lib/schemas";
+import StatusBadge from "@/components/StatusBadge";
 
 export default function HistoryPage() {
   const [records, setRecords] = useState<UseCaseRecord[]>([]);
@@ -35,12 +36,15 @@ export default function HistoryPage() {
                 color: "#111",
               }}
             >
-              <div style={{ fontWeight: 600 }}>{r.intake.businessArea || "(intake in progress)"}</div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
+                <div style={{ fontWeight: 600 }}>{r.intake.businessArea || "(intake in progress)"}</div>
+                <StatusBadge status={r.status} />
+              </div>
               <div style={{ color: "#666", fontSize: 14 }}>
                 {r.intake.proposedBenefit || "No benefit captured yet"}
               </div>
               <div style={{ color: "#999", fontSize: 12, marginTop: 4 }}>
-                Status: {r.status} · Updated {new Date(r.updatedAt).toLocaleString()}
+                Updated {new Date(r.updatedAt).toLocaleString()}
               </div>
             </Link>
           ))}

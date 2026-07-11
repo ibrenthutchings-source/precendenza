@@ -90,33 +90,40 @@ export const ScreeningResultSchema = z.object({
 });
 export type ScreeningResult = z.infer<typeof ScreeningResultSchema>;
 
-export const ReviewStatus = z.enum([
-  "pending_human_review",
-  "approved",
-  "needs_more_info",
-  "rejected",
-]);
-export type ReviewStatus = z.infer<typeof ReviewStatus>;
+/**
+ * Approver roles. Each maps to one or more workflow stages (see
+ * config/workflowStages.ts) - a user can only sign off on a stage whose
+ * approverRole matches their own role, except "admin" which can sign off
+ * on any stage.
+ */
+export const RoleSchema = z.enum(["admin", "governance", "privacy", "legal", "model_risk"]);
+export type Role = z.infer<typeof RoleSchema>;
+
+export const StageApprovalSchema = z.object({
+  stageId: z.string(),
+  decision: z.enum(["approved", "rejected", "needs_more_info"]),
+  decidedByEmail: z.string(),
+  decidedByName: z.string(),
+  decidedByRole: RoleSchema,
+  notes: z.string().optional(),
+  decidedAt: z.string(),
+});
+export type StageApproval = z.infer<typeof StageApprovalSchema>;
 
 /**
  * Full persisted record: intake + conversation transcript + screening
- * output + human review state, forming the audit trail for a use case.
+ * output + per-stage governance sign-off, forming the audit trail for a
+ * use case. Overall status is derived from stageApprovals against the
+ * required stages in screening.workflowMapping - see lib/reviewStatus.ts.
  */
 export const UseCaseRecordSchema = z.object({
   id: z.string(),
   createdAt: z.string(),
   updatedAt: z.string(),
-  status: z.enum(["intake_in_progress", "screened", "reviewed"]),
+  status: z.enum(["intake_in_progress", "screened", "in_review", "approved", "rejected"]),
   intake: UseCaseIntakeSchema.partial(),
   conversation: z.array(ChatMessageSchema),
   screening: ScreeningResultSchema.optional(),
-  review: z
-    .object({
-      status: ReviewStatus,
-      notes: z.string().optional(),
-      reviewedBy: z.string().optional(),
-      reviewedAt: z.string().optional(),
-    })
-    .optional(),
+  stageApprovals: z.array(StageApprovalSchema).default([]),
 });
 export type UseCaseRecord = z.infer<typeof UseCaseRecordSchema>;

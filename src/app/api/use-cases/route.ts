@@ -20,6 +20,7 @@ export async function POST() {
     status: "intake_in_progress",
     intake: {},
     conversation: [{ role: "assistant", content: OPENING_MESSAGE }],
+    stageApprovals: [],
   };
   await saveUseCase(record);
   return NextResponse.json(record);

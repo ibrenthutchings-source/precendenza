@@ -4,6 +4,4 @@ out/
 build/
 .env
 .env.local
-data/*.json
-!data/.gitkeep
 *.log

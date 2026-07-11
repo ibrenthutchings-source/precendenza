@@ -4,7 +4,7 @@ An AI-first use case prioritization and governance screening engine. A submitter
 
 ## Stack
 
-Next.js (App Router) + TypeScript, the Anthropic API (`claude-sonnet-5`) via tool use, zod for schema validation, and flat JSON files under `data/` for storage (swap for a real database later — the storage layer is a single small module: [src/lib/store.ts](src/lib/store.ts)).
+Next.js (App Router) + TypeScript, the Anthropic API (`claude-sonnet-5`) via tool use, zod for schema validation, and Postgres for storage ([src/lib/store.ts](src/lib/store.ts) and [src/lib/users.ts](src/lib/users.ts) are the only two modules that talk to the database — every API route goes through them).
 
 ## Setup
 
@@ -20,6 +20,13 @@ Edit `.env.local`:
   ```bash
   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
   ```
+- `DATABASE_URL` — a Postgres connection string. On Railway, add the **Postgres** plugin to your project and it provisions this automatically as an environment variable on the service. For local dev, point at a local Postgres instance, or run `railway run npm run dev` to develop against the same Railway-hosted database (fine for a small team; be aware you're sharing live data with the deployed app).
+
+Apply the schema once (safe to re-run — it's idempotent):
+
+```bash
+npm run migrate
+```
 
 Then create at least one account (see **Accounts and roles** below) and start the dev server:
 
@@ -35,7 +42,9 @@ There is no public sign-up page. Every account — including the first one — i
 node scripts/create-user.mjs --email jane@company.com --password "a strong password" --name "Jane Doe" --role admin
 ```
 
-Roles: `admin`, `governance`, `privacy`, `legal`, `model_risk`. Each non-admin role can only approve the governance workflow stage(s) it's mapped to in [src/config/workflowStages.ts](src/config/workflowStages.ts) (`approverRole` field on each stage) — `admin` can approve any stage. Accounts are stored in `data/users.json` (gitignored; passwords are salted and hashed with `crypto.scrypt`, never stored in plain text).
+On Railway, run it against the deployed database with `railway run node scripts/create-user.mjs --email ... --password ... --name ... --role ...`.
+
+Roles: `admin`, `governance`, `privacy`, `legal`, `model_risk`. Each non-admin role can only approve the governance workflow stage(s) it's mapped to in [src/config/workflowStages.ts](src/config/workflowStages.ts) (`approverRole` field on each stage) — `admin` can approve any stage. Accounts are stored in the `users` table (see [db/schema.sql](db/schema.sql)); passwords are salted and hashed with `crypto.scrypt`, never stored in plain text.
 
 ## How it works
 

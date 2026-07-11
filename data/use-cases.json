@@ -1,0 +1,510 @@
+[
+  {
+    "id": "00f2789d-81b3-472e-9170-e6188720acd9",
+    "createdAt": "2026-07-11T00:06:39.675Z",
+    "updatedAt": "2026-07-11T00:07:04.006Z",
+    "status": "intake_in_progress",
+    "intake": {},
+    "conversation": [
+      {
+        "role": "assistant",
+        "content": "Let's screen your proposed AI use case. To start, what business area or function is this for, and what's the proposed benefit?"
+      },
+      {
+        "role": "user",
+        "content": "what are the use cases already submitted?"
+      },
+      {
+        "role": "assistant",
+        "content": "I don't have access to a list of previously submitted use cases — my role here is just to intake a *new* use case from you, gather the required details, and submit it for the governance team's review. I don't have a query/lookup capability for past submissions.\n\nIf you're trying to check whether something similar has already been proposed, that would need to go through the governance team directly.\n\nIn the meantime, let's get your use case captured. To start:\n\n1. What **business area or function** is proposing this use case?\n2. What's the **proposed benefit** — what problem does it solve or what value does it add?"
+      }
+    ]
+  },
+  {
+    "id": "6f9ee6f9-0c0f-4103-8e30-dc624e064d79",
+    "createdAt": "2026-07-11T00:30:16.559Z",
+    "updatedAt": "2026-07-11T00:30:16.559Z",
+    "status": "intake_in_progress",
+    "intake": {},
+    "conversation": [
+      {
+        "role": "assistant",
+        "content": "Let's screen your proposed AI use case. To start, what business area or function is this for, and what's the proposed benefit?"
+      }
+    ],
+    "stageApprovals": []
+  },
+  {
+    "id": "7c99fd11-aeb1-4663-85ae-cf90e4d9166a",
+    "createdAt": "2026-07-11T00:33:28.296Z",
+    "updatedAt": "2026-07-11T00:43:12.516Z",
+    "status": "approved",
+    "intake": {
+      "businessArea": "Finance",
+      "proposedBenefit": "Reduces time finance spends answering repetitive policy questions by providing automated policy Q&A and summaries.",
+      "features": [
+        "Policy Q&A chatbot",
+        "Automated summary generation of expense policy documents"
+      ],
+      "proposedPriority": {
+        "label": "low",
+        "rationale": "Internal-facing only, low risk, not customer facing."
+      },
+      "locations": [
+        "United States"
+      ],
+      "dataSensitivity": {
+        "involvesPII": true,
+        "categories": [
+          "Incidental PII in employee chat inputs (e.g., personal/medical details referenced in expense questions)"
+        ],
+        "notes": "Source documents are internal policy docs with no PII, but employees may incidentally type personal details (e.g., medical trip references) into the chatbot interface."
+      },
+      "aiSystemType": {
+        "category": "generative",
+        "deploymentContext": "Internal-only tool accessible to employees, not customer-facing. Built on a third-party GPAI model embedded via API (similar to Azure OpenAI)."
+      },
+      "requestingTeam": {
+        "name": "Finance",
+        "sponsor": "Tom Reyes, CFO"
+      },
+      "timeline": {
+        "urgency": "low",
+        "targetDate": "1 month (soft target)"
+      }
+    },
+    "conversation": [
+      {
+        "role": "assistant",
+        "content": "Let's screen your proposed AI use case. To start, what business area or function is this for, and what's the proposed benefit?"
+      },
+      {
+        "role": "user",
+        "content": "Finance team wants a generative AI tool to draft internal expense-policy summaries for employees. Benefit: reduces time finance spends answering repetitive policy questions. Features: policy Q&A chatbot and automated summary generation. No PII involved, purely internal company policy documents, no customer data. Deployed only in the United States. Requesting team is Finance, sponsor is the CFO, Tom Reyes. Timeline is 1 month, low urgency. I'd propose low priority."
+      },
+      {
+        "role": "assistant",
+        "content": "Thanks, this is helpful. A few clarifying questions before I finalize:\n\n1. **Priority rationale**: You proposed \"low\" priority — can you briefly explain why (e.g., limited scope, low risk, non-customer facing)?\n\n2. **Timeline vs. urgency**: You said 1 month timeline but low urgency — just confirming that's correct (i.e., 1 month is a soft target, not a hard deadline)?\n\n3. **Data sensitivity**: Even though the tool only ingests internal policy documents, will employees be typing questions into the chatbot that might include personal details (e.g., \"my manager approved my $500 travel expense for my medical trip\")? I want to confirm there's truly no PII risk in the interaction data, not just the source documents.\n\n4. **Deployment context**: Is this an internal tool only accessible to employees (not customer-facing), and will it be built on a third-party LLM (e.g., OpenAI, Azure OpenAI) or an internally hosted model?"
+      },
+      {
+        "role": "user",
+        "content": "1. Low priority because it's internal-facing only, low risk, and not customer facing. 2. Correct, 1 month is a soft target not a hard deadline. 3. Good catch - yes employees might type things like expense details that reference personal medical trips or similar, so there could be incidental PII in the chat inputs even though the source documents are just policy docs. 4. It's internal-only, employees only, and it would use a third-party GPAI model embedded via API (similar to Azure OpenAI)."
+      },
+      {
+        "role": "assistant",
+        "content": "Thanks — that's everything I need. Running the governance screening now."
+      }
+    ],
+    "stageApprovals": [
+      {
+        "stageId": "privacy_review",
+        "decision": "approved",
+        "decidedByEmail": "privacy@test.local",
+        "decidedByName": "Priya Privacy",
+        "decidedByRole": "privacy",
+        "notes": "Legitimate interest basis documented",
+        "decidedAt": "2026-07-11T00:42:45.300Z"
+      },
+      {
+        "stageId": "legal_signoff",
+        "decision": "approved",
+        "decidedByEmail": "legal@test.local",
+        "decidedByName": "Leo Legal",
+        "decidedByRole": "legal",
+        "decidedAt": "2026-07-11T00:43:08.491Z"
+      },
+      {
+        "stageId": "model_review",
+        "decision": "approved",
+        "decidedByEmail": "modelrisk@test.local",
+        "decidedByName": "Mira ModelRisk",
+        "decidedByRole": "model_risk",
+        "decidedAt": "2026-07-11T00:43:09.624Z"
+      },
+      {
+        "stageId": "intake_review",
+        "decision": "approved",
+        "decidedByEmail": "gov@test.local",
+        "decidedByName": "Gina Governance",
+        "decidedByRole": "governance",
+        "decidedAt": "2026-07-11T00:43:11.127Z"
+      },
+      {
+        "stageId": "risk_tiering",
+        "decision": "approved",
+        "decidedByEmail": "gov@test.local",
+        "decidedByName": "Gina Governance",
+        "decidedByRole": "governance",
+        "decidedAt": "2026-07-11T00:43:12.080Z"
+      },
+      {
+        "stageId": "deployment_approval",
+        "decision": "approved",
+        "decidedByEmail": "gov@test.local",
+        "decidedByName": "Gina Governance",
+        "decidedByRole": "governance",
+        "decidedAt": "2026-07-11T00:43:12.516Z"
+      }
+    ],
+    "screening": {
+      "modelUsed": "claude-sonnet-5",
+      "disclaimer": "This is an LLM-generated screening aid, not a legal determination. It is based on general knowledge without live regulatory lookup and must be validated by qualified compliance/legal personnel before any governance decision is finalized.",
+      "regulatoryMapping": [
+        {
+          "regulation": "US State Privacy Laws (e.g., CCPA/CPRA, VCDPA, CPA, and similar state-level consumer/employee privacy statutes)",
+          "applicabilityReason": "The tool will process incidental PII (potentially including sensitive categories like medical references) typed by employees into chat inputs, and the organization operates in the United States. Some state laws (notably in California) extend certain protections to employee data.",
+          "confidence": "medium",
+          "openQuestions": [
+            "Which specific US states do the employees/users reside in?",
+            "Does the organization already have an applicable HR/employee privacy notice covering this type of data collection?",
+            "Is employee data explicitly carved out under the relevant state law(s), or does it fall in scope (varies by state)?",
+            "Will any chat logs be retained, and if so for how long and for what secondary uses?"
+          ]
+        },
+        {
+          "regulation": "HIPAA (Health Insurance Portability and Accountability Act) - potential incidental applicability",
+          "applicabilityReason": "Intake notes mention employees may reference 'medical trip details' in chat inputs, raising a possibility of incidental health information exposure, though this is not a healthcare business process.",
+          "confidence": "low",
+          "openQuestions": [
+            "Is the organization a HIPAA covered entity or business associate in any capacity?",
+            "Is this health-related information tied to a benefits/health plan administration function, or purely incidental personal chat content?",
+            "Are there safeguards to prevent or redact incidental health data entry?"
+          ]
+        },
+        {
+          "regulation": "EU AI Act",
+          "applicabilityReason": "The system is a generative AI tool built on a third-party GPAI (general-purpose AI) model. Even though deployment location is listed as United States, if the organization has any EU employees, EU legal entity presence, or the GPAI provider's obligations flow through, EU AI Act GPAI-related provisions could be indirectly relevant.",
+          "confidence": "low",
+          "openQuestions": [
+            "Does the organization have any EU-based employees or entities that might use or be affected by this tool?",
+            "Is the underlying GPAI provider (e.g., Azure OpenAI/OpenAI) independently handling GPAI-level compliance obligations?",
+            "Is this system exported or accessible from EU jurisdictions in practice?"
+          ]
+        },
+        {
+          "regulation": "Sector-specific Financial Recordkeeping/Conduct Rules (e.g., SEC/FINRA recordkeeping requirements)",
+          "applicabilityReason": "Business area is Finance and involves expense policy Q&A; if outputs or chat logs constitute business records or influence financial reporting/compliance decisions, recordkeeping obligations may apply.",
+          "confidence": "low",
+          "openQuestions": [
+            "Are chatbot interactions or generated summaries considered business records subject to retention rules?",
+            "Is the finance team subject to SEC/FINRA supervision that would extend to internal tools like this?",
+            "Could chatbot answers be relied upon for compliance-related determinations (e.g., expense policy interpretation affecting audits)?"
+          ]
+        }
+      ],
+      "workflowMapping": {
+        "riskTier": "medium",
+        "stages": [
+          {
+            "stage": "intake_review",
+            "required": true,
+            "reason": "Standard first step for all use cases to confirm completeness of the intake, especially given the PII/data sensitivity ambiguity noted."
+          },
+          {
+            "stage": "risk_tiering",
+            "required": true,
+            "reason": "Generative AI system with incidental PII (potentially sensitive health-related data) and third-party GPAI integration warrants formal risk classification beyond the submitter's self-assessed 'low' priority."
+          },
+          {
+            "stage": "privacy_review",
+            "required": true,
+            "reason": "involvesPII is explicitly true, including incidental exposure of potentially sensitive personal/medical details in chat inputs; privacy team should assess data handling, retention, and minimization controls."
+          },
+          {
+            "stage": "model_review",
+            "required": true,
+            "reason": "Generative AI (chatbot + summarization) built on a third-party GPAI model; model behavior, hallucination risk on policy answers, and potential leakage of incidental PII in outputs should be reviewed."
+          },
+          {
+            "stage": "legal_signoff",
+            "required": true,
+            "reason": "Open questions around US state privacy law applicability, incidental health data exposure, and financial recordkeeping implications require legal/compliance validation before deployment."
+          },
+          {
+            "stage": "deployment_approval",
+            "required": true,
+            "reason": "Standard final gate required before any production deployment, regardless of risk tier, to confirm all prior review stages have been satisfactorily closed."
+          }
+        ]
+      },
+      "plausibilityFindings": [
+        {
+          "type": "contradiction",
+          "description": "The submitter proposes a 'low' priority with rationale citing 'low risk, not customer facing,' but the dataSensitivity section explicitly states involvesPII is true, including potentially sensitive categories like medical references. Internal-facing does not inherently equate to low privacy risk, especially with incidental sensitive data exposure.",
+          "relatedField": "proposedPriority.rationale"
+        },
+        {
+          "type": "unsupported_claim",
+          "description": "The proposedBenefit claims the tool 'reduces time finance spends answering repetitive policy questions,' but no baseline metrics, current time spend, or expected reduction figures are provided to substantiate this efficiency claim.",
+          "relatedField": "proposedBenefit"
+        },
+        {
+          "type": "missing_info",
+          "description": "The notes field acknowledges employees 'may incidentally type personal details (e.g., medical trip references)' but there is no mention of any technical or procedural safeguard (e.g., input filtering, redaction, retention limits) to manage this incidental sensitive data, which is a gap given privacy_review will need this information.",
+          "relatedField": "dataSensitivity.notes"
+        },
+        {
+          "type": "missing_info",
+          "description": "The aiSystemType.deploymentContext references a third-party GPAI model 'similar to Azure OpenAI' but does not specify the actual vendor, data processing agreement status, or whether the vendor retains/trains on submitted chat data, which is material to both privacy and regulatory assessment.",
+          "relatedField": "aiSystemType.deploymentContext"
+        },
+        {
+          "type": "missing_info",
+          "description": "No information is provided on data retention duration for chat logs or generated summaries, which is needed to assess privacy and recordkeeping regulatory exposure.",
+          "relatedField": "dataSensitivity"
+        }
+      ],
+      "prioritization": {
+        "userProposedPriority": "low",
+        "adjustedPriority": "medium",
+        "quadrant": "Moderate Impact / Moderate Burden",
+        "rationale": "The submitter's 'low' priority rationale relies primarily on the tool being internal-facing and not customer-facing, but this overlooks the presence of incidental PII (including potentially sensitive medical references) and the use of a third-party GPAI model, both of which introduce non-trivial privacy and regulatory review burden (privacy_review, model_review, legal_signoff all required). While business impact appears moderate (internal efficiency gain, not mission-critical or high-volume customer impact), the governance workflow complexity is higher than the submitter anticipated, warranting an upgrade to 'medium' priority pending privacy and legal review outcomes. This is not escalated to 'high' or 'critical' because there is no customer-facing exposure, no indication of large-scale sensitive data processing, and urgency/timeline pressure is low."
+      }
+    }
+  },
+  {
+    "id": "420abebe-2db1-47f7-bc91-e1e164392125",
+    "createdAt": "2026-07-11T00:50:43.209Z",
+    "updatedAt": "2026-07-11T10:45:08.356Z",
+    "status": "rejected",
+    "intake": {
+      "businessArea": "Sales",
+      "proposedBenefit": "Increase conversion rate and average order value by identifying high-likelihood purchasers in-store and triggering personalized discount offers in real time.",
+      "features": [
+        "Facial detection",
+        "Emotion inference from facial expressions",
+        "Real-time automated discount triggering with no human review"
+      ],
+      "proposedPriority": {
+        "label": "high",
+        "rationale": "Submitter considers this a major revenue initiative for Sales."
+      },
+      "locations": [
+        "Illinois, USA",
+        "California, USA"
+      ],
+      "dataSensitivity": {
+        "involvesPII": true,
+        "categories": [
+          "Biometric data (facial templates)",
+          "Inferred emotional/behavioral state"
+        ],
+        "notes": "No consent or notice mechanism currently planned; passive capture via in-store cameras with no signage. Facial biometric templates retained for 90 days for model retraining. Data processed via third-party vendor API. Raises BIPA (Illinois) and CCPA/CPRA (California) compliance concerns given lack of consent and fully automated decisioning."
+      },
+      "aiSystemType": {
+        "category": "computer_vision",
+        "deploymentContext": "In-store retail cameras performing fully automated real-time facial/emotion analysis and discount triggering, with no human review at any stage."
+      },
+      "requestingTeam": {
+        "name": "Sales",
+        "sponsor": "Rick Sorkin, VP of Sales"
+      },
+      "timeline": {
+        "urgency": "high",
+        "targetDate": "6 weeks (submitter intends this to include legal/compliance review, though acknowledges it may not be realistic given BIPA consent and retention requirements)"
+      }
+    },
+    "conversation": [
+      {
+        "role": "assistant",
+        "content": "Let's screen your proposed AI use case. To start, what business area or function is this for, and what's the proposed benefit?"
+      },
+      {
+        "role": "user",
+        "content": "Sales team wants a fully-automated computer vision tool to analyze customer faces during in-store visits to predict purchase likelihood and trigger personalized discount offers in real time, no human review. Benefit: increase conversion and average order value. Features: facial detection, emotion inference, real-time discount triggering. Involves biometric facial data, yes PII. Deployed in Illinois and California retail stores. Requesting team is Sales, sponsor is the VP of Sales, Rick Sorkin. Timeline is 6 weeks, high urgency. I propose high priority since it's a major revenue initiative."
+      },
+      {
+        "role": "assistant",
+        "content": "Thanks for the detail — this is a sensitive one given Illinois (BIPA) and California (CCPA/CPRA) both have strict biometric data laws. A few clarifying questions before I can finalize the intake:\n\n1. **Consent**: Is there any mechanism planned to inform customers or obtain consent before capturing/analyzing their facial data (e.g., signage, opt-in)? Or is this currently designed as passive/no-notice capture?\n2. **Data handling**: Will facial images/biometric templates be stored or retained, or processed transiently and discarded? Any plan for third-party vendors/APIs processing this data?\n3. **System categorization**: Since this makes fully automated decisions (discount triggering) with no human review based on inferred emotional/biometric state, should this be classified primarily as **computer vision**, or do you consider it **high-risk automated decisioning** given the lack of human oversight? This affects how it gets screened.\n4. **Timeline realism**: Given BIPA requires written consent and a retention/destruction policy for biometric data, is the 6-week target still intended to include legal/compliance review, or is that separate?"
+      },
+      {
+        "role": "user",
+        "content": "1. Currently no consent mechanism planned - passive capture via in-store cameras with no signage yet. 2. Facial biometric templates would be retained for 90 days for model retraining, processed via a third-party vendor API. 3. It's computer_vision category, fully automated discount triggering with no human review at any stage. 4. The 6 weeks is meant to include everything, but I understand that may not be realistic given legal requirements. Priority is still high given revenue importance."
+      },
+      {
+        "role": "assistant",
+        "content": "This gives me enough to submit — though I want to flag that the lack of consent/notice mechanism and fully-automated biometric decisioning in BIPA/CCPA jurisdictions will likely surface as a significant compliance risk in the governance review, regardless of the priority label. Submitting now."
+      }
+    ],
+    "stageApprovals": [
+      {
+        "stageId": "privacy_review",
+        "decision": "rejected",
+        "decidedByEmail": "privacy@test.local",
+        "decidedByName": "Priya Privacy",
+        "decidedByRole": "privacy",
+        "notes": "No consent mechanism for biometric capture - blocks under BIPA. Cannot proceed as scoped.",
+        "decidedAt": "2026-07-11T01:26:07.647Z"
+      },
+      {
+        "stageId": "legal_signoff",
+        "decision": "approved",
+        "decidedByEmail": "admin@test.local",
+        "decidedByName": "Alex Admin",
+        "decidedByRole": "admin",
+        "notes": "admin override test - admin can approve any stage",
+        "decidedAt": "2026-07-11T01:26:08.679Z"
+      },
+      {
+        "stageId": "intake_review",
+        "decision": "approved",
+        "decidedByEmail": "admin@test.local",
+        "decidedByName": "Alex Admin",
+        "decidedByRole": "admin",
+        "decidedAt": "2026-07-11T10:44:39.833Z"
+      },
+      {
+        "stageId": "risk_tiering",
+        "decision": "approved",
+        "decidedByEmail": "admin@test.local",
+        "decidedByName": "Alex Admin",
+        "decidedByRole": "admin",
+        "decidedAt": "2026-07-11T10:44:52.081Z"
+      },
+      {
+        "stageId": "model_review",
+        "decision": "approved",
+        "decidedByEmail": "admin@test.local",
+        "decidedByName": "Alex Admin",
+        "decidedByRole": "admin",
+        "decidedAt": "2026-07-11T10:44:57.984Z"
+      },
+      {
+        "stageId": "deployment_approval",
+        "decision": "approved",
+        "decidedByEmail": "admin@test.local",
+        "decidedByName": "Alex Admin",
+        "decidedByRole": "admin",
+        "decidedAt": "2026-07-11T10:45:08.356Z"
+      }
+    ],
+    "screening": {
+      "modelUsed": "claude-sonnet-5",
+      "disclaimer": "This is an LLM-generated screening aid for internal triage purposes only. It is not a legal determination and does not constitute legal advice. All regulatory, risk, and workflow conclusions are provisional and based on general knowledge without live legal lookup. This report must be validated by qualified compliance/legal counsel before any decisions are finalized or the use case proceeds.",
+      "regulatoryMapping": [
+        {
+          "regulation": "Illinois Biometric Information Privacy Act (BIPA)",
+          "applicabilityReason": "The use case involves capture and retention of facial biometric templates from individuals in Illinois, with no consent, notice, or signage currently planned. BIPA generally requires written consent, notice of purpose/retention period, and a publicly available retention/destruction policy before collecting biometric identifiers.",
+          "confidence": "high",
+          "openQuestions": [
+            "Will affected individuals be Illinois residents/consumers physically present in Illinois stores, or could out-of-state visitors also be captured?",
+            "Has any written consent or notice mechanism been considered, even post-hoc?",
+            "What is the exact retention/destruction schedule and is it documented in a publicly available policy?",
+            "Does the third-party vendor's API processing create additional BIPA liability as a data 'possessor'?"
+          ]
+        },
+        {
+          "regulation": "California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA)",
+          "applicabilityReason": "The use case processes sensitive personal information (biometric data, inferred emotional state) of California consumers via passive in-store capture with no notice at collection, which CCPA/CPRA generally requires. CPRA also imposes specific obligations around sensitive personal information and automated decision-making technology.",
+          "confidence": "high",
+          "openQuestions": [
+            "Is a 'Notice at Collection' planned for in-store signage to satisfy CCPA/CPRA disclosure requirements?",
+            "Will consumers be given opt-out rights for sale/sharing of sensitive personal information or use of automated decision-making?",
+            "Has a risk assessment or cybersecurity audit (as may be required for automated decision-making technology under CPRA regulations) been considered?",
+            "What contractual data protection terms exist with the third-party vendor processing this data?"
+          ]
+        },
+        {
+          "regulation": "EU AI Act (if any EU operations, customers, or data subjects are in scope)",
+          "applicabilityReason": "Emotion recognition AI systems used in physical spaces (e.g., retail) are specifically called out as high-risk or potentially prohibited under the EU AI Act's risk framework, particularly around biometric categorization and emotion inference. This appears relevant only if the deployment or its effects extend into the EU.",
+          "confidence": "low",
+          "openQuestions": [
+            "Are any stores, customers, or data flows located in or connected to the EU?",
+            "If not currently in scope, is EU expansion planned that would require this system to be redesigned for compliance?"
+          ]
+        },
+        {
+          "regulation": "Other U.S. State Biometric/Privacy Laws (e.g., Texas CUBI, Washington, other emerging state biometric statutes)",
+          "applicabilityReason": "Only Illinois and California locations are listed, but if operations, headquarters, or customers span other states with biometric or comprehensive privacy statutes, additional laws could apply.",
+          "confidence": "low",
+          "openQuestions": [
+            "Are there other planned or existing store locations beyond Illinois and California?",
+            "Does the company have a national or multi-state footprint that could trigger other state laws?"
+          ]
+        },
+        {
+          "regulation": "FTC Act Section 5 (unfair or deceptive practices) / general consumer protection",
+          "applicabilityReason": "Covert biometric/emotion capture with no notice and automated pricing decisions could be viewed as an unfair or deceptive practice affecting consumers, particularly given differential/discriminatory pricing potential.",
+          "confidence": "medium",
+          "openQuestions": [
+            "Could real-time personalized discounting create disparate treatment across demographic groups, raising fair pricing/discrimination concerns?",
+            "Has any legal review assessed deceptive practice exposure from covert biometric capture?"
+          ]
+        }
+      ],
+      "workflowMapping": {
+        "riskTier": "high",
+        "stages": [
+          {
+            "stage": "intake_review",
+            "required": true,
+            "reason": "Standard entry point for all use cases; especially critical here given the intake itself flags major unresolved compliance gaps."
+          },
+          {
+            "stage": "risk_tiering",
+            "required": true,
+            "reason": "Use of biometric identifiers, emotion inference, and fully automated decisioning with no human review are all high-risk indicators requiring formal classification."
+          },
+          {
+            "stage": "privacy_review",
+            "required": true,
+            "reason": "Involves sensitive biometric and inferred emotional data, passive collection with no consent/notice, third-party vendor processing, and a defined retention period — all core privacy review triggers."
+          },
+          {
+            "stage": "model_review",
+            "required": true,
+            "reason": "Emotion inference and purchase-likelihood models driving automated real-time pricing decisions require technical review for accuracy, bias (e.g., differential treatment by demographic group), and performance validation."
+          },
+          {
+            "stage": "legal_signoff",
+            "required": true,
+            "reason": "Multiple high-confidence regulatory regimes (BIPA, CCPA/CPRA) are implicated, with the submitter explicitly acknowledging consent/retention gaps; legal must validate exposure before deployment."
+          },
+          {
+            "stage": "deployment_approval",
+            "required": true,
+            "reason": "Given the compounding risk factors and current lack of consent/notice infrastructure, final deployment approval gate is necessary to prevent launch before compliance gaps are closed."
+          }
+        ]
+      },
+      "plausibilityFindings": [
+        {
+          "type": "contradiction",
+          "description": "The dataSensitivity notes explicitly identify BIPA and CCPA/CPRA compliance concerns due to lack of consent, yet the proposed timeline of 6 weeks assumes legal/compliance review can be completed in that window, which the submitter themselves flags as potentially unrealistic. This is an internal contradiction between urgency and acknowledged compliance complexity.",
+          "relatedField": "timeline.targetDate"
+        },
+        {
+          "type": "unsupported_claim",
+          "description": "The proposed benefit claims increased conversion and average order value from real-time discount triggering, but no evidence, pilot data, or model validation is provided to support that emotion inference or purchase-likelihood detection will reliably drive these outcomes.",
+          "relatedField": "proposedBenefit"
+        },
+        {
+          "type": "contradiction",
+          "description": "The feature list specifies 'no human review' for automated discount triggering, which increases risk given the system also uses biometric and emotion data; this fully-automated design is in tension with common regulatory expectations (e.g., CPRA automated decision-making rules) that often require opt-out or human review options for consequential automated decisions.",
+          "relatedField": "features"
+        },
+        {
+          "type": "missing_info",
+          "description": "No information is provided on how the third-party vendor API handles, stores, secures, or is contractually restricted from using the biometric data, despite this being a key risk factor given BIPA's provisions on data possessors and CCPA vendor management requirements.",
+          "relatedField": "dataSensitivity.notes"
+        },
+        {
+          "type": "missing_info",
+          "description": "No information is given on whether any bias testing, fairness assessment, or differential impact analysis has been conducted on the emotion inference or purchase-likelihood models, despite the potential for discriminatory pricing outcomes across demographic groups.",
+          "relatedField": "aiSystemType"
+        },
+        {
+          "type": "missing_info",
+          "description": "The submitter proposes 'high' priority based solely on revenue potential for the Sales team, without addressing the substantial regulatory and reputational risk that the same intake explicitly acknowledges (BIPA/CCPA gaps, no consent, no signage).",
+          "relatedField": "proposedPriority.rationale"
+        }
+      ],
+      "prioritization": {
+        "userProposedPriority": "high",
+        "adjustedPriority": "critical",
+        "quadrant": "High Impact / High Burden",
+        "rationale": "The submitter's 'high' priority rationale is based purely on revenue impact for Sales, but the intake itself surfaces severe, high-confidence regulatory exposure (BIPA and CCPA/CPRA) stemming from covert biometric/emotion capture with no consent or notice, plus a fully automated decisioning pipeline with no human review. Combined with the mandatory need for privacy review, model review, and legal sign-off before any deployment, this pushes the adjusted priority to 'critical' — not necessarily to accelerate deployment, but to ensure urgent, thorough governance intervention given the potential for significant legal liability (e.g., BIPA statutory damages) and reputational harm if launched as currently scoped. The 6-week target timeline is very unlikely to be compatible with resolving these compliance gaps, and this discrepancy itself warrants immediate governance attention rather than a routine 'high' track."
+      }
+    }
+  }
+]

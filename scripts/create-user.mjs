@@ -1,12 +1,14 @@
 #!/usr/bin/env node
-// Create a governance-tool user account. Run from the project root:
+// Create a governance-tool user account. Run against DATABASE_URL:
 //   node scripts/create-user.mjs --email jane@company.com --password "correct horse" --name "Jane Doe" --role admin
 // Roles: admin | governance | privacy | legal | model_risk
+// Against Railway:
+//   railway run node scripts/create-user.mjs --email ... --password ... --name ... --role ...
 
-import { promises as fs } from "fs";
-import path from "path";
 import { randomBytes, randomUUID, scryptSync } from "crypto";
+import pg from "pg";
 
+const { Pool } = pg;
 const VALID_ROLES = ["admin", "governance", "privacy", "legal", "model_risk"];
 
 function parseArgs(argv) {
@@ -37,37 +39,34 @@ async function main() {
     process.exit(1);
   }
 
-  const dataDir = path.join(process.cwd(), "data");
-  const usersFile = path.join(dataDir, "users.json");
-
-  await fs.mkdir(dataDir, { recursive: true });
-
-  let users = [];
-  try {
-    users = JSON.parse(await fs.readFile(usersFile, "utf-8"));
-  } catch (err) {
-    if (err.code !== "ENOENT") throw err;
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    console.error("DATABASE_URL is not set.");
+    process.exit(1);
   }
 
-  if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
+  const pool = new Pool({
+    connectionString,
+    ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false,
+  });
+
+  const { rows } = await pool.query("SELECT 1 FROM users WHERE lower(email) = lower($1)", [email]);
+  if (rows.length > 0) {
     console.error(`A user with email ${email} already exists.`);
+    await pool.end();
     process.exit(1);
   }
 
   const passwordSalt = randomBytes(16).toString("hex");
   const passwordHash = scryptSync(password, passwordSalt, 64).toString("hex");
 
-  users.push({
-    id: randomUUID(),
-    email,
-    name,
-    role,
-    passwordSalt,
-    passwordHash,
-  });
+  await pool.query(
+    "INSERT INTO users (id, email, name, role, password_salt, password_hash) VALUES ($1, $2, $3, $4, $5, $6)",
+    [randomUUID(), email, name, role, passwordSalt, passwordHash]
+  );
 
-  await fs.writeFile(usersFile, JSON.stringify(users, null, 2), "utf-8");
   console.log(`Created user ${email} (${role}).`);
+  await pool.end();
 }
 
 main().catch((err) => {

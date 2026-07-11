@@ -1,0 +1,42 @@
+[
+  {
+    "id": "85c4c3fc-1200-4277-b858-fe45c16616bb",
+    "email": "admin@test.local",
+    "name": "Alex Admin",
+    "role": "admin",
+    "passwordSalt": "11f732bf90a404b10a6df89c070200f8",
+    "passwordHash": "5b0e7bc476d82122deb6d3ba2c23960954f6f85b91c9b336d1b91c2a9d33a77c57d7c997dcb8e322d4e40056d1afd9f8aac4f4ea3ecfad6cecd1f277f5261e73"
+  },
+  {
+    "id": "157da78a-0f14-49f2-a01d-26ddab0fa7b1",
+    "email": "gov@test.local",
+    "name": "Gina Governance",
+    "role": "governance",
+    "passwordSalt": "b700258fa32bb66b76acb7ba7e655e05",
+    "passwordHash": "2477ac89e94be0fc2df35f087c7bad5958bb03b4c5076b362bf33bc08304e0561c67d1de8afb419cd1fe7a0eddff5942b47d96c6a7c215a42e915f89ed512e9f"
+  },
+  {
+    "id": "7344943a-beb3-4047-873c-828a1abd4868",
+    "email": "privacy@test.local",
+    "name": "Priya Privacy",
+    "role": "privacy",
+    "passwordSalt": "7c02e47c0c4946962c94104841bc960c",
+    "passwordHash": "e474f2bd2e8cd531c2110d58d2980bdc3cd71793d4d0dcdf30c173ca31f9fac5c89176d49a3a96e97222bec09b128f115faebc6d693c44a776a07cef530966b0"
+  },
+  {
+    "id": "d0e89df6-6aa3-4a19-9d2c-934e53296ab7",
+    "email": "legal@test.local",
+    "name": "Leo Legal",
+    "role": "legal",
+    "passwordSalt": "dadffa61a7b4d0670ad30296b2798ac8",
+    "passwordHash": "97695909f5e6dab7735a16511d5fb6243b2505fa4e786108415979c0a8eb819eca52bbbdd2d87921c790fdad2021df8d6f225ac5715364f7919492a9a11a4f2a"
+  },
+  {
+    "id": "e93a5bb8-9089-4577-ad7c-c9e52d15e6e6",
+    "email": "modelrisk@test.local",
+    "name": "Mira ModelRisk",
+    "role": "model_risk",
+    "passwordSalt": "29e3cf34fd13b31c06532ae4942015b0",
+    "passwordHash": "ac7a4d7585fdb2bd343196d78c6c62ec413dc9e635de32e035e1c68f3b74ac3f589a5e45c8f62219db778a99276178c177530ba0020ebe84b752f610ff1f7065"
+  }
+]

@@ -1,10 +1,6 @@
-import { promises as fs } from "fs";
-import path from "path";
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { getPool } from "@/lib/db";
 import type { Role } from "@/lib/schemas";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const USERS_FILE = path.join(DATA_DIR, "users.json");
 
 export interface User {
   id: string;
@@ -15,19 +11,24 @@ export interface User {
   passwordHash: string;
 }
 
-async function readUsers(): Promise<User[]> {
-  try {
-    const raw = await fs.readFile(USERS_FILE, "utf-8");
-    return JSON.parse(raw) as User[];
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw err;
-  }
+interface UserRow {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+  password_salt: string;
+  password_hash: string;
 }
 
-async function writeUsers(users: User[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(USERS_FILE, JSON.stringify(users, null, 2), "utf-8");
+function rowToUser(row: UserRow): User {
+  return {
+    id: row.id,
+    email: row.email,
+    name: row.name,
+    role: row.role,
+    passwordSalt: row.password_salt,
+    passwordHash: row.password_hash,
+  };
 }
 
 export function hashPassword(password: string, salt: string): string {
@@ -42,8 +43,8 @@ export function verifyPassword(password: string, salt: string, hash: string): bo
 }
 
 export async function getUserByEmail(email: string): Promise<User | undefined> {
-  const users = await readUsers();
-  return users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  const { rows } = await getPool().query<UserRow>("SELECT * FROM users WHERE lower(email) = lower($1)", [email]);
+  return rows[0] ? rowToUser(rows[0]) : undefined;
 }
 
 export async function createUser(params: {
@@ -53,20 +54,18 @@ export async function createUser(params: {
   role: Role;
   password: string;
 }): Promise<User> {
-  const users = await readUsers();
-  if (users.some((u) => u.email.toLowerCase() === params.email.toLowerCase())) {
+  const existing = await getUserByEmail(params.email);
+  if (existing) {
     throw new Error(`A user with email ${params.email} already exists.`);
   }
+
   const passwordSalt = randomBytes(16).toString("hex");
-  const user: User = {
-    id: params.id,
-    email: params.email,
-    name: params.name,
-    role: params.role,
-    passwordSalt,
-    passwordHash: hashPassword(params.password, passwordSalt),
-  };
-  users.push(user);
-  await writeUsers(users);
-  return user;
+  const passwordHash = hashPassword(params.password, passwordSalt);
+
+  await getPool().query(
+    "INSERT INTO users (id, email, name, role, password_salt, password_hash) VALUES ($1, $2, $3, $4, $5, $6)",
+    [params.id, params.email, params.name, params.role, passwordSalt, passwordHash]
+  );
+
+  return { id: params.id, email: params.email, name: params.name, role: params.role, passwordSalt, passwordHash };
 }

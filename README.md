@@ -1,2 +1,52 @@
 # precendenza
-An agentic AI use case prioritization engine
+
+An AI-first use case prioritization and governance screening engine. A submitter is interviewed conversationally about a proposed AI use case, Claude produces a structured screening (regulatory mapping, workflow stages, plausibility findings, and an adjusted priority), and named reviewers sign off per governance stage before a use case is considered approved.
+
+## Stack
+
+Next.js (App Router) + TypeScript, the Anthropic API (`claude-sonnet-5`) via tool use, zod for schema validation, and flat JSON files under `data/` for storage (swap for a real database later — the storage layer is a single small module: [src/lib/store.ts](src/lib/store.ts)).
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Edit `.env.local`:
+
+- `ANTHROPIC_API_KEY` — your Anthropic API key.
+- `SESSION_SECRET` — a random secret used to sign session cookies. Generate one with:
+  ```bash
+  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+  ```
+
+Then create at least one account (see **Accounts and roles** below) and start the dev server:
+
+```bash
+npm run dev
+```
+
+## Accounts and roles
+
+There is no public sign-up page. Every account — including the first one — is created from the terminal with `scripts/create-user.mjs`:
+
+```bash
+node scripts/create-user.mjs --email jane@company.com --password "a strong password" --name "Jane Doe" --role admin
+```
+
+Roles: `admin`, `governance`, `privacy`, `legal`, `model_risk`. Each non-admin role can only approve the governance workflow stage(s) it's mapped to in [src/config/workflowStages.ts](src/config/workflowStages.ts) (`approverRole` field on each stage) — `admin` can approve any stage. Accounts are stored in `data/users.json` (gitignored; passwords are salted and hashed with `crypto.scrypt`, never stored in plain text).
+
+## How it works
+
+1. **Intake** (`/intake`) — a conversational agent interviews the submitter (business area, benefit, features, locations, data sensitivity, AI system type, requesting team, timeline, proposed priority) and pushes back on vague or incomplete answers before finalizing.
+2. **Screening** — once intake is complete, a second Claude call produces a structured `ScreeningResult`: candidate regulations with confidence levels and open questions, which governance workflow stages apply and why, plausibility findings (contradictions, unsupported claims, missing info in the submitter's own answers), and an adjusted priority with rationale. This is explicitly an LLM-generated screening aid, not a legal determination — every result carries a disclaimer to that effect.
+3. **Governance review** (`/history/[id]`) — each required workflow stage from that use case's own screening result gets its own approve / reject / needs-more-info control, visible only to users whose role matches that stage's `approverRole` (or `admin`). The use case's overall status becomes `approved` only once every required stage is approved, and `rejected` immediately if any one stage is rejected.
+4. **History** (`/history`) — lists every submitted use case with its current status.
+
+All routes except `/`, `/login`, and the login API are gated by a signed session cookie (see [src/middleware.ts](src/middleware.ts)); logged-out users are redirected to `/login`.
+
+## Configuration
+
+- **Governance workflow stages**: [src/config/workflowStages.ts](src/config/workflowStages.ts) — add, remove, or re-map stages to roles here; the screening prompt and the review UI both read from this file.
+- **Prompts**: [src/lib/prompts/intakeAgent.ts](src/lib/prompts/intakeAgent.ts) and [src/lib/prompts/screening.ts](src/lib/prompts/screening.ts).

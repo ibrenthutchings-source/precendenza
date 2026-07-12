@@ -42,9 +42,28 @@ There is no public sign-up page. Every account — including the first one — i
 node scripts/create-user.mjs --email jane@company.com --password "a strong password" --name "Jane Doe" --role admin
 ```
 
-On Railway, run it against the deployed database with `railway run node scripts/create-user.mjs --email ... --password ... --name ... --role ...`.
+On Railway, `railway run node scripts/create-user.mjs ...` will **not** work by default — `railway run` injects the app service's `DATABASE_URL`, which points at Railway's private-network hostname (`postgres.railway.internal`) and isn't reachable from your laptop. To run this against Railway from a local machine: enable the Postgres service's **TCP Proxy** (Settings → Networking) to get a `DATABASE_PUBLIC_URL`, then run the script with that value set explicitly:
+
+```bash
+DATABASE_URL="<DATABASE_PUBLIC_URL value>" node scripts/create-user.mjs --email ... --password ... --name ... --role ...
+```
+
+Consider disabling the TCP Proxy again afterward, and rotating the Postgres password if the connection string was ever shared outside your own machine.
 
 Roles: `admin`, `governance`, `privacy`, `legal`, `model_risk`. Each non-admin role can only approve the governance workflow stage(s) it's mapped to in [src/config/workflowStages.ts](src/config/workflowStages.ts) (`approverRole` field on each stage) — `admin` can approve any stage. Accounts are stored in the `users` table (see [db/schema.sql](db/schema.sql)); passwords are salted and hashed with `crypto.scrypt`, never stored in plain text.
+
+### Seeded test accounts
+
+The following throwaway accounts exist on both localhost and the deployed Railway instance for testing the approval workflow. **Rotate or delete these before any real use** — they're committed here in plain text for convenience during development only, not meant to be durable credentials.
+
+| Email | Password | Role |
+|---|---|---|
+| `gov@test.local` | `GovPass123!` | `governance` |
+| `privacy@test.local` | `PrivacyPass123!` | `privacy` |
+| `legal@test.local` | `LegalPass123!` | `legal` |
+| `modelrisk@test.local` | `ModelPass123!` | `model_risk` |
+
+(An `admin@test.local` account also exists on both environments; its password is intentionally not recorded here.)
 
 ## How it works
 
